@@ -1,0 +1,35 @@
+node_modules
+.next
+out
+*.log
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.yarnrc
+.yarnrc.yml
+
+# Build, cache and deployment output
+build
+dist
+coverage
+.nyc_output
+.vercel
+.netlify
+.turbo
+
+# Local editor and OS files
+.idea
+.vscode
+Thumbs.db
+desktop.ini
+

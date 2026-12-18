@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Invoice — QuickBill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#565E74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAE2FD',
+        'light-on-secondary-container': '#5C647A',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-warning': '#AC3400',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBD0',
+        'light-on-warning-container': '#390C00',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Task Flow Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-gutter-lg py-gutter-md">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="../dashboard/Dashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Dashboard" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Create Invoice</h1>
+            <p class="font-mono text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">INV-2026-043</p>
+          </div>
+        </div>
+
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm shrink-0">
+          <span class="w-2 h-2 rounded-full bg-light-warning" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">Saved on Device</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-44">
+      <div class="max-w-3xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Step 1: Customer Information -->
+        <section aria-labelledby="step1-heading" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/60 shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center tabular-nums">1</span>
+              <h2 id="step1-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Customer Information</h2>
+            </div>
+            <button type="button" id="toggle-new-customer" class="font-label text-label-md text-light-primary hover:underline cursor-pointer" data-design-text-token="label-md">+ Add New</button>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Select Existing Customer</span>
+            <select id="customer-select" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              <option value="bilal">Bilal Ahmed (+92 300 4128890)</option>
+              <option value="alfatah">Al-Fatah Electronics (+92 321 9981204)</option>
+              <option value="sadia">Sadia Khan (+92 333 5510291)</option>
+              <option value="zainab">Zainab Studio (+92 345 7723100)</option>
+            </select>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Customer Name</span>
+              <input id="cust-name" type="text" value="Bilal Ahmed" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone Number</span>
+              <input id="cust-phone" type="tel" inputmode="tel" value="+92 300 4128890" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email (Optional)</span>
+              <input id="cust-email" type="email" inputmode="email" value="bilal.ahmed@gmail.com" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Address</span>
+              <input id="cust-address" type="text" value="House 24, Block C, Gulberg III, Lahore" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+        </section>
+
+        <!-- Step 2: Add Services / Products -->
+        <section aria-labelledby="step2-heading" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/60 shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center tabular-nums">2</span>
+            <h2 id="step2-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Services &amp; Items</h2>
+          </div>
+
+          <!-- Quick-pick Saved Services -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Tap to add saved service</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" onclick="addSavedService(&#39;Split AC Installation&#39;, 1, &#39;unit&#39;, 5000)" class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant/60 hover:bg-light-surface-container font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span>AC Installation · PKR 5,000</span>
+              </button>
+              <button type="button" onclick="addSavedService(&#39;AC Gas Refill &amp; Service&#39;, 1, &#39;unit&#39;, 2000)" class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant/60 hover:bg-light-surface-container font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span>AC Repair · PKR 2,000</span>
+              </button>
+              <button type="button" onclick="addSavedService(&#39;Electric Wiring Point&#39;, 1, &#39;point&#39;, 1500)" class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant/60 hover:bg-light-surface-container font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span>Electric Wiring · PKR 1,500</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Line Items List -->
+          <div id="line-items" class="flex flex-col gap-gutter-md">
+            <!-- Item 1 -->
+            <div class="line-item p-gutter-md rounded-md bg-light-surface border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+              <div class="flex items-end justify-between gap-gutter-sm">
+                <label class="flex-1 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Description</span>
+                  <input type="text" value="Split AC Installation (1.5 Ton)" class="item-desc w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                </label>
+                <button type="button" onclick="removeItem(this)" aria-label="Remove item" class="w-10 h-10 rounded-sm text-light-error hover:bg-light-error-container/60 flex items-center justify-center shrink-0 cursor-pointer">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Qty</span>
+                  <input type="number" min="1" value="2" oninput="recalculate()" class="item-qty w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Unit</span>
+                  <input type="text" value="unit" class="item-unit w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Unit Price</span>
+                  <input type="number" min="0" value="5000" oninput="recalculate()" class="item-price w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                </label>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="line-item p-gutter-md rounded-md bg-light-surface border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+              <div class="flex items-end justify-between gap-gutter-sm">
+                <label class="flex-1 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Description</span>
+                  <input type="text" value="Copper Piping &amp; Bracket Kit" class="item-desc w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                </label>
+                <button type="button" onclick="removeItem(this)" aria-label="Remove item" class="w-10 h-10 rounded-sm text-light-error hover:bg-light-error-container/60 flex items-center justify-center shrink-0 cursor-pointer">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Qty</span>
+                  <input type="number" min="1" value="1" oninput="recalculate()" class="item-qty w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Unit</span>
+                  <input type="text" value="set" class="item-unit w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Unit Price</span>
+                  <input type="number" min="0" value="3000" oninput="recalculate()" class="item-price w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addSavedService(&#39;&#39;, 1, &#39;unit&#39;, 0)" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Add Another Item</span>
+          </button>
+        </section>
+
+        <!-- Step 3: Automatic Calculation & Dates -->
+        <section aria-labelledby="step3-heading" class="bg-light-surface-container-lowest rounded-lg p-gutter-lg border border-light-outline-variant/60 shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center tabular-nums">3</span>
+            <h2 id="step3-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Calculation &amp; Dates</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Invoice Date</span>
+              <input type="date" value="2026-12-18" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Due Date</span>
+              <input type="date" value="2026-12-25" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Discount (PKR)</span>
+              <input id="discount-input" type="number" min="0" value="500" oninput="recalculate()" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tax (%)</span>
+              <input id="tax-input" type="number" min="0" max="100" value="0" oninput="recalculate()" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+
+          <!-- Calculation Summary -->
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+              <span id="subtotal-val" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">PKR 13,000</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Discount</span>
+              <span id="discount-val" class="font-mono text-mono-md text-light-success tabular-nums" data-design-text-token="mono-md">- PKR 500</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tax</span>
+              <span id="tax-val" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">PKR 0</span>
+            </div>
+            <div class="pt-gutter-sm mt-gutter-xs border-t border-light-outline-variant/60 flex items-center justify-between">
+              <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Grand Total</span>
+              <span id="grand-total-val" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">PKR 12,500</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Payment Terms</span>
+              <input type="text" value="Due within 7 days via Cash or JazzCash" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Additional Notes</span>
+              <input type="text" value="30-day workmanship warranty included." class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Total & Action Bar -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/70 px-gutter-lg py-gutter-md shadow-sm">
+      <div class="max-w-3xl mx-auto flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Grand Total</span>
+          <span id="sticky-total" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">PKR 12,500</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;Draft saved on this device&#39;)" class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low cursor-pointer">
+            <span data-design-text-token="label-md">Save Draft</span>
+          </button>
+          <a href="../invoice-preview/InvoicePreview.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container">
+            <span data-design-text-token="label-md">Preview</span>
+          </a>
+          <a href="../invoice-preview/InvoicePreview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md shadow-sm hover:bg-light-primary-container">
+            <span data-design-text-token="label-md">Generate PDF</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Feedback -->
+    <div id="toast" hidden role="status" class="fixed top-20 left-1/2 -translate-x-1/2 z-40 px-gutter-lg py-gutter-sm rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md shadow-md">
+      Draft saved on this device
+    </div>
+  </div>
+
+  <script>
+    function formatPKR(n) {
+      return 'PKR ' + Math.max(0, Math.round(n)).toLocaleString('en-US');
+    }
+    function recalculate() {
+      var rows = document.querySelectorAll('.line-item');
+      var subtotal = 0;
+      rows.forEach(function(row) {
+        var qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+        var price = parseFloat(row.querySelector('.item-price').value) || 0;
+        subtotal += qty * price;
+      });
+      var discount = parseFloat(document.getElementById('discount-input').value) || 0;
+      var taxPct = parseFloat(document.getElementById('tax-input').value) || 0;
+      var taxable = Math.max(0, subtotal - discount);
+      var tax = taxable * (taxPct / 100);
+      var grand = taxable + tax;
+      document.getElementById('subtotal-val').textContent = formatPKR(subtotal);
+      document.getElementById('discount-val').textContent = '- ' + formatPKR(discount);
+      document.getElementById('tax-val').textContent = formatPKR(tax);
+      document.getElementById('grand-total-val').textContent = formatPKR(grand);
+      document.getElementById('sticky-total').textContent = formatPKR(grand);
+    }
+    function addSavedService(desc, qty, unit, price) {
+      var container = document.getElementById('line-items');
+      var div = document.createElement('div');
+      div.className = 'line-item p-gutter-md rounded-md bg-light-surface border border-light-outline-variant/60 flex flex-col gap-gutter-md';
+      div.innerHTML = '<div class="flex items-start justify-between gap-gutter-sm"><label class="flex-1 flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant">Description</span><input type="text" value="' + desc + '" placeholder="Service description" class="item-desc w-full min-h-[42px] px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none"></label><button type="button" onclick="removeItem(this)" aria-label="Remove item" class="mt-6 w-10 h-10 rounded-sm text-light-error hover:bg-light-error-container/60 flex items-center justify-center shrink-0 cursor-pointer"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span></button></div><div class="grid grid-cols-3 gap-gutter-sm"><label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant">Qty</span><input type="number" min="1" value="' + qty + '" oninput="recalculate()" class="item-qty w-full min-h-[42px] px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:outline-none"></label><label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant">Unit</span><input type="text" value="' + unit + '" class="item-unit w-full min-h-[42px] px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none"></label><label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant">Unit Price</span><input type="number" min="0" value="' + price + '" oninput="recalculate()" class="item-price w-full min-h-[42px] px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:outline-none"></label></div>';
+      container.appendChild(div);
+      recalculate();
+    }
+    function removeItem(btn) {
+      var item = btn.closest('.line-item');
+      if (document.querySelectorAll('.line-item').length > 1) {
+        item.remove();
+        recalculate();
+      }
+    }
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(function() { t.hidden = true; }, 2200);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Red Hat Display";
+  --font-body: "Commissioner";
+  --font-mono: "Spline Sans Mono";
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  background: #F8F9FF;
+  color: #0B1C30;
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, select, textarea, button { font: inherit; }
+input[type="number"] { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-outline-variant/60 bg-surface-container-lowest shadow-card;
+  }
+  .field {
+    @apply w-full min-h-[44px] rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md text-on-surface outline-none transition-colors duration-state-change focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .field-label {
+    @apply mb-gutter-xs block font-label text-label-md text-on-surface;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-gutter-sm rounded-md px-gutter-lg font-label text-label-md transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-on-primary shadow-sm hover:bg-primary-container active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn border border-outline-variant bg-surface-container-lowest text-primary hover:bg-surface-container-low active:scale-[0.98];
+  }
+  .btn-soft {
+    @apply btn bg-surface-container-low text-primary hover:bg-surface-container active:scale-[0.98];
+  }
+  .badge {
+    @apply inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs font-label text-label-sm;
+  }
+  .section-title {
+    @apply font-headline text-headline-sm text-on-surface;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .print-area {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
